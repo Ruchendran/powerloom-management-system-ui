@@ -1,0 +1,324 @@
+
+<div class="auth-wrapper">
+
+  <div class="auth-card">
+
+    <!-- LEFT SIDE -->
+    <div class="auth-left">
+
+      <div class="brand">
+        <div class="brand-icon">🧵</div>
+        <h2>POWERLOOM</h2>
+      </div>
+
+      <h1>Powerloom<br>Management System</h1>
+
+      <p>
+        Manage your handloom business, employees,
+        production and orders in one place.
+      </p>
+
+      <div class="features">
+        <div>✓ Handloom Management</div>
+        <div>✓ Employee Management</div>
+        <div>✓ Production Tracking</div>
+        <div>✓ Business Management</div>
+      </div>
+
+      <div class="left-footer">
+        Smart Management. Better Production.
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="auth-right">
+
+      <!-- LOGIN -->
+      <div *ngIf="isLogin">
+
+        <div class="form-heading">
+          <span class="welcome">WELCOME BACK</span>
+          <h2>Login to Your Account</h2>
+          <p>Enter your account details to continue.</p>
+        </div>
+
+        <form [formGroup]="loginForm"
+              (ngSubmit)="login()">
+
+          <div class="form-group">
+
+            <label>User Type</label>
+
+            <select formControlName="userType"
+                    (change)="onLoginRoleChange()">
+
+              <option value="admin">Admin</option>
+              <option value="employee">Employee</option>
+
+            </select>
+
+          </div>
+
+
+          <!-- ADMIN LOGIN -->
+
+          <div *ngIf="loginForm.get('userType')?.value === 'admin'">
+
+            <div class="form-group">
+
+              <label>Handloom Name</label>
+
+              <input type="text"
+                     formControlName="handloomName"
+                     placeholder="Enter handloom name">
+
+              <small *ngIf="loginForm.get('handloomName')?.touched &&
+                loginForm.get('handloomName')?.invalid">
+                Handloom name is required.
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <!-- EMPLOYEE LOGIN -->
+
+          <div *ngIf="loginForm.get('userType')?.value === 'employee'">
+
+            <div class="form-group">
+
+              <label>Username</label>
+
+              <input type="text"
+                     formControlName="userName"
+                     placeholder="Enter username">
+
+              <small *ngIf="loginForm.get('userName')?.touched &&
+                loginForm.get('userName')?.invalid">
+                Username is required.
+              </small>
+
+            </div>
+            <!--handlomm drpodown-->
+            <div class="form-group">
+            <label>Handloom Name</label>
+
+            <select
+              formControlName="handloomName"
+              name="handloomName"
+              required
+            >
+              <option value="" disabled>Select Handloom</option>
+
+              <option *ngFor="let handloom of handloomList" [value]="handloom">
+                {{ handloom }}
+              </option>
+            </select>
+              <small *ngIf="loginForm.get('handloomName')?.touched &&
+              loginForm.get('handloomName')?.invalid">
+              Handloom name is required.
+            </small>
+            </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Password</label>
+
+            <input type="password"
+                   formControlName="password"
+                   placeholder="Enter password">
+
+            <small *ngIf="loginForm.get('password')?.touched &&
+              loginForm.get('password')?.invalid">
+              Password is required.
+            </small>
+
+          </div>
+
+
+          <button type="submit" class="submit-btn">
+            Login to Dashboard →
+          </button>
+
+        </form>
+
+        <div class="switch-form">
+          Don't have an account?
+          <a (click)="switchForm()">Register Here</a>
+        </div>
+
+      </div>
+
+
+      <!-- REGISTRATION -->
+
+      <div *ngIf="!isLogin">
+
+        <div class="form-heading">
+          <span class="welcome">GET STARTED</span>
+          <h2>Create Your Account</h2>
+          <p>Register your Powerloom account.</p>
+        </div>
+
+
+        <form [formGroup]="registerForm"
+              (ngSubmit)="register()">
+
+
+          <!-- USER TYPE -->
+
+          <div class="form-group">
+
+            <label>Register As</label>
+
+            <select formControlName="userType"
+                    (change)="onRegisterRoleChange()">
+
+              <option value="admin">Admin</option>
+              <option value="employee">Employee</option>
+
+            </select>
+
+          </div>
+
+
+          <!-- ADMIN REGISTRATION -->
+
+          <div *ngIf="registerForm.get('userType')?.value === 'admin'">
+
+            <div class="form-group">
+
+              <label>Handloom Name</label>
+
+              <input type="text"
+                     formControlName="handloomName"
+                     placeholder="Enter handloom name">
+
+              <small *ngIf="registerForm.get('handloomName')?.touched &&
+                registerForm.get('handloomName')?.invalid">
+                Handloom name is required.
+              </small>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>GST Number</label>
+
+              <input type="text"
+                     formControlName="gstNo"
+                     placeholder="Enter GST number"
+                     maxlength="15"
+                     style="text-transform: uppercase">
+
+              <small *ngIf="registerForm.get('gstNo')?.touched &&
+                registerForm.get('gstNo')?.invalid">
+                Enter a valid GST number.
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <!-- EMPLOYEE REGISTRATION -->
+
+          <div *ngIf="registerForm.get('userType')?.value === 'employee'">
+
+            <div class="form-group">
+
+              <label>Username</label>
+
+              <input type="text"
+                     formControlName="userName"
+                     placeholder="Enter username">
+
+              <small *ngIf="registerForm.get('userName')?.touched &&
+                registerForm.get('userName')?.invalid">
+                Username is required.
+              </small>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Phone Number</label>
+
+              <input type="tel"
+                     formControlName="phoneNo"
+                     placeholder="Enter phone number"
+                     maxlength="10">
+
+              <small *ngIf="registerForm.get('phoneNo')?.touched &&
+                registerForm.get('phoneNo')?.invalid">
+                Enter a valid 10-digit phone number.
+              </small>
+
+            </div>
+
+                     <div class="form-group">
+            <label>Handloom Name</label>
+
+            <select
+              formControlName="handloomName"
+              name="handloomName"
+              required
+            >
+              <option value="" disabled>Select Handloom</option>
+
+              <option *ngFor="let handloom of handloomList" [value]="handloom">
+                {{ handloom }}
+              </option>
+            </select>
+              <small *ngIf="loginForm.get('handloomName')?.touched &&
+              loginForm.get('handloomName')?.invalid">
+              Handloom name is required.
+            </small>
+            </div>
+
+          </div>
+
+
+          <!-- COMMON PASSWORD -->
+
+          <div class="form-group">
+
+            <label>Password</label>
+
+            <input type="password"
+                   formControlName="password"
+                   placeholder="Create password">
+
+            <small *ngIf="registerForm.get('password')?.touched &&
+              registerForm.get('password')?.invalid">
+              Password must contain at least 8 characters.
+            </small>
+
+          </div>
+
+
+          <button type="submit" class="submit-btn">
+            Create Account →
+          </button>
+
+        </form>
+
+
+        <div class="switch-form">
+          Already have an account?
+          <a (click)="switchForm()">Login Here</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

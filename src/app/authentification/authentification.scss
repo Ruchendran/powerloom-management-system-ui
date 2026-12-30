@@ -1,0 +1,301 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+
+  background: linear-gradient(
+    135deg,
+    #e8eff7,
+    #dce8f2,
+    #f5f8fc
+  );
+
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 620px;
+
+  display: grid;
+  grid-template-columns: 42% 58%;
+
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+
+  box-shadow: 0 20px 55px rgba(17, 39, 65, 0.15);
+}
+
+
+// LEFT SIDE
+
+.auth-left {
+  padding: 55px 40px;
+
+  background: linear-gradient(
+    145deg,
+    #102d4e,
+    #174b70,
+    #087c87
+  );
+
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+
+    h2 {
+      font-size: 22px;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+  }
+
+  .brand-icon {
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,0.16);
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 25px;
+  }
+
+  h1 {
+    font-size: 34px;
+    line-height: 1.3;
+    font-weight: 750;
+    margin-bottom: 20px;
+  }
+
+  p {
+    color: #d5e4ed;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    font-size: 14px;
+    color: #e5f2f5;
+  }
+
+  .left-footer {
+    margin-top: 60px;
+    color: #a9d9dd;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+}
+
+
+// RIGHT SIDE
+
+.auth-right {
+  padding: 45px 65px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-heading {
+  margin-bottom: 25px;
+
+  .welcome {
+    color: #078a91;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    font-size: 27px;
+    color: #18324c;
+    margin: 12px 0;
+    font-weight: 750;
+  }
+
+  p {
+    color: #8492a1;
+    font-size: 13px;
+  }
+}
+
+
+// INPUT FIELDS
+
+.form-group {
+  margin-bottom: 16px;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    color: #344b62;
+    font-weight: 650;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 44px;
+
+    border: 1px solid #dce4eb;
+    border-radius: 8px;
+
+    padding: 0 14px;
+
+    font-size: 13px;
+    color: #263b50;
+
+    outline: none;
+    background: #f9fbfd;
+
+    transition: 0.3s;
+
+    &:focus {
+      border-color: #078a91;
+      background: #fff;
+
+      box-shadow: 0 0 0 3px
+        rgba(7, 138, 145, 0.1);
+    }
+  }
+
+  small {
+    color: #dc3545;
+    font-size: 11px;
+    display: block;
+    margin-top: 5px;
+  }
+}
+
+
+// BUTTON
+
+.submit-btn {
+  width: 100%;
+  height: 48px;
+
+  background: linear-gradient(
+    90deg,
+    #087c87,
+    #10a4a0
+  );
+
+  border: none;
+  border-radius: 8px;
+
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px
+      rgba(8, 124, 135, 0.25);
+  }
+}
+
+
+// LOGIN / REGISTER SWITCH
+
+.switch-form {
+  margin-top: 25px;
+  text-align: center;
+
+  font-size: 13px;
+  color: #718194;
+
+  a {
+    color: #078a91;
+    font-weight: 700;
+
+    margin-left: 5px;
+    cursor: pointer;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+
+// RESPONSIVE
+
+@media (max-width: 768px) {
+
+  .auth-wrapper {
+    padding: 15px;
+  }
+
+  .auth-card {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-left {
+    padding: 30px;
+
+    .brand {
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 26px;
+    }
+
+    .features {
+      gap: 10px;
+    }
+
+    .left-footer {
+      margin-top: 25px;
+    }
+  }
+
+  .auth-right {
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .auth-right {
+    padding: 30px 18px;
+  }
+
+  .form-heading h2 {
+    font-size: 22px;
+  }
+
+}
